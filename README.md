@@ -11,6 +11,7 @@ Website service elektronik panggilan + toko sparepart untuk **Sinar Jaya Teknik 
 - React 19 + TypeScript
 - Tailwind CSS 4
 - HeroUI v3 (Button, Accordion, Modal, Toast)
+- Neon Postgres (Vercel Marketplace, region `sin1`) + Vercel Blob (foto produk)
 - lucide-react (ikon)
 
 ## Fitur
@@ -25,17 +26,37 @@ Website service elektronik panggilan + toko sparepart untuk **Sinar Jaya Teknik 
 | `/checkout` | Data pemesan & pengiriman → pesanan + kode order dikirim ke WhatsApp admin |
 | `/galeri`, `/tentang-kami`, `/kontak` | Galeri dengan lightbox, profil usaha, kontak (JSON-LD LocalBusiness) |
 | `sitemap.xml`, `robots.txt` | SEO |
+| `/admin` | Panel admin: kelola produk (+ foto), biaya & deskripsi layanan, alamat/jam buka/peta |
 
 Checkout belum memakai payment gateway: pesanan dikonfirmasi admin via WhatsApp
 (stok, ongkir, metode pembayaran).
 
-## Data yang perlu disesuaikan
+## Panel admin (`/admin`)
 
-- `src/lib/site.ts` — nama, nomor telepon/WA, area layanan.
-- `src/lib/services.ts` — deskripsi & **biaya pengecekan** (angka saat ini estimasi).
-- `src/lib/products.ts` — **katalog sparepart masih data contoh** (nama, harga, stok).
-  Situs lama tidak punya katalog, jadi wajib diganti dengan data asli sebelum go-live.
-- Foto di `public/images` diambil dari situs lama.
+- **Produk:** tambah/ubah/hapus sparepart, harga, harga coret, stok, unggulan, tampil/sembunyi, upload foto (JPG/PNG/WEBP ≤ 3 MB).
+- **Layanan:** biaya pengecekan, ringkasan, deskripsi & daftar keluhan.
+- **Pengaturan:** alamat, jam operasional, lokasi & zoom peta (Google Maps embed).
+
+Perubahan langsung tampil di situs tanpa deploy ulang (cache di-invalidate dengan `updateTag`).
+Katalog awal masih **data contoh** — ganti lewat panel admin sebelum dipromosikan.
+
+### Environment variable
+
+| Nama | Keterangan |
+| --- | --- |
+| `DATABASE_URL` | Otomatis dari integrasi Neon. Tanpa ini situs memakai data contoh (read-only). |
+| `BLOB_READ_WRITE_TOKEN` | Otomatis dari Vercel Blob store `sinarjaya-teknik-foto`. |
+| `ADMIN_PASSWORD` | **Wajib diisi sendiri** — password login admin. |
+| `SESSION_SECRET` | String acak untuk menandatangani cookie sesi admin. |
+
+```bash
+vercel env add ADMIN_PASSWORD production   # isi password admin
+vercel env pull .env.local                 # tarik env untuk lokal
+npm run db:setup                           # buat tabel & isi data awal (idempotent)
+```
+
+Untuk dev lokal, taruh `ADMIN_PASSWORD` & `SESSION_SECRET` di `.env.development.local`
+(tidak ikut di-commit dan tidak tertimpa `vercel env pull`).
 
 ## Menjalankan
 
