@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,9 +14,21 @@ import { ProductCard } from "@/components/product-card";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { Faq } from "@/components/faq";
+import { FaqJsonLd } from "@/components/json-ld";
+import { LocalBusinessJsonLd } from "@/components/local-business-jsonld";
 import { ServiceAreaMap } from "@/components/service-area-map";
 import { getProducts, getServices } from "@/lib/data";
+import { faqs } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/seo";
 import { gallery, site, waLink } from "@/lib/site";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Service Kulkas & Mesin Cuci Bandung | Sinar Jaya Teknik",
+  description:
+    "Service panggilan kulkas, mesin cuci, freezer, showcase & chiller di Bandung–Cimahi. Teknisi berpengalaman, bergaransi, plus toko sparepart online.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 const steps = [
   {
@@ -64,6 +77,8 @@ export default async function Home() {
 
   return (
     <>
+      <LocalBusinessJsonLd />
+      <FaqJsonLd faqs={faqs} />
       {/* HERO */}
       <section className="relative overflow-hidden bg-ink text-white">
         <div className="blueprint absolute inset-0" aria-hidden />
@@ -79,9 +94,9 @@ export default async function Home() {
               Mesin cuci <span className="text-safety">mogok?</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
-              Service panggilan bergaransi untuk kulkas, mesin cuci, freezer,
-              showcase & chiller — semua merk. Plus toko sparepart dengan harga
-              jelas — pesan online, konfirmasi cepat via WhatsApp.
+              Service panggilan bergaransi untuk kulkas, mesin cuci, freezer, showcase & chiller —
+              semua merk. Plus toko sparepart dengan harga jelas — pesan online, konfirmasi cepat
+              via WhatsApp.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -159,10 +174,7 @@ export default async function Home() {
 
       {/* STEPS */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
-        <SectionHeading
-          eyebrow="Cara kerja"
-          title="Tiga langkah, unit kembali normal"
-        />
+        <SectionHeading eyebrow="Cara kerja" title="Tiga langkah, unit kembali normal" />
         <ol className="mt-10 grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="relative bg-white p-7">
@@ -170,9 +182,7 @@ export default async function Home() {
                 0{i + 1}
               </span>
               <s.icon className="size-8 text-safety" strokeWidth={1.5} aria-hidden />
-              <h3 className="mt-5 font-display text-2xl font-bold text-ink uppercase">
-                {s.title}
-              </h3>
+              <h3 className="mt-5 font-display text-2xl font-bold text-ink uppercase">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/65">{s.body}</p>
             </li>
           ))}
@@ -229,17 +239,14 @@ export default async function Home() {
       <section className="bg-ink py-20 text-white">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <p className="font-mono text-xs tracking-[0.2em] text-safety uppercase">
-              Kenapa kami
-            </p>
+            <p className="font-mono text-xs tracking-[0.2em] text-safety uppercase">Kenapa kami</p>
             <h2 className="mt-2 font-display text-5xl leading-[0.95] font-bold uppercase">
               Kenapa harus Sinar Jaya Teknik Bandung?
             </h2>
             <p className="mt-5 leading-relaxed text-white/65">
-              Kami adalah penyedia jasa service elektronik panggilan dengan
-              pengalaman lebih dari {site.experienceYears} tahun. Fokus kami
-              sederhana: unit Anda kembali bekerja, dengan harga yang jelas di
-              awal dan garansi setelahnya.
+              Kami adalah penyedia jasa service elektronik panggilan dengan pengalaman lebih dari{" "}
+              {site.experienceYears} tahun. Fokus kami sederhana: unit Anda kembali bekerja, dengan
+              harga yang jelas di awal dan garansi setelahnya.
             </p>
           </div>
           <ul className="grid gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-2">
@@ -275,7 +282,9 @@ export default async function Home() {
                 src={g.src}
                 alt={g.alt}
                 fill
-                sizes={i === 0 ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 20vw, 50vw"}
+                sizes={
+                  i === 0 ? "(min-width: 1024px) 40vw, 100vw" : "(min-width: 1024px) 20vw, 50vw"
+                }
                 className="object-cover transition-transform duration-500 hover:scale-105"
               />
             </div>
@@ -308,8 +317,8 @@ export default async function Home() {
                 Konsultasi gratis sekarang
               </h2>
               <p className="mt-3 max-w-xl text-white/85">
-                Ceritakan keluhan unit Anda, admin kami bantu cek kemungkinan
-                kerusakan dan estimasi biayanya.
+                Ceritakan keluhan unit Anda, admin kami bantu cek kemungkinan kerusakan dan estimasi
+                biayanya.
               </p>
             </div>
             <a

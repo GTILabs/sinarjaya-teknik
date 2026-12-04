@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { getServices } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Layanan Service",
   description:
     "Service panggilan kulkas, mesin cuci, freezer, showcase dan chiller semua merk di Bandung & Cimahi.",
-};
+  path: "/layanan",
+});
 
 export default async function LayananPage() {
   const services = await getServices();

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { LocalBusinessJsonLd } from "@/components/local-business-jsonld";
 import { PageHero } from "@/components/section-heading";
 import { ServiceAreaMap } from "@/components/service-area-map";
 import { site, waLink } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Kontak",
   description: `Hubungi ${site.name} di ${site.phoneDisplay} (telepon & WhatsApp). Melayani ${site.area}.`,
-};
+  path: "/kontak",
+});
 
 export default function KontakPage() {
   const cards = [
@@ -51,7 +53,9 @@ export default function KontakPage() {
           {cards.map((c) => (
             <li key={c.label} className="flex flex-col rounded-lg bg-white p-7 ring-1 ring-ink/10">
               <c.icon className="size-8 text-safety" strokeWidth={1.5} aria-hidden />
-              <p className="mt-5 font-mono text-xs tracking-widest text-ink/50 uppercase">{c.label}</p>
+              <p className="mt-5 font-mono text-xs tracking-widest text-ink/50 uppercase">
+                {c.label}
+              </p>
               <p className="mt-1 font-display text-2xl font-bold text-ink">{c.value}</p>
               <a
                 href={c.href}

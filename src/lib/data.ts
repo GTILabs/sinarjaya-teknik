@@ -2,7 +2,12 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { requireAdmin } from "@/lib/auth";
 import { hasDatabase, sql } from "@/lib/db";
-import { seedProducts, type AdminProduct, type Product, type ProductCategory } from "@/lib/products";
+import {
+  seedProducts,
+  type AdminProduct,
+  type Product,
+  type ProductCategory,
+} from "@/lib/products";
 import { seedServices, type Service } from "@/lib/services";
 import { defaultSettings, type BusinessSettings } from "@/lib/settings";
 
@@ -100,6 +105,34 @@ export async function getServices(): Promise<Service[]> {
 
 export async function getService(slug: string) {
   return (await getServices()).find((s) => s.slug === slug);
+}
+
+export type SitemapEntry = { slug: string; updatedAt: string | null };
+
+/** Slug + waktu update terakhir untuk `lastModified` di sitemap. */
+export async function getSitemapEntries(): Promise<{
+  products: SitemapEntry[];
+  services: SitemapEntry[];
+}> {
+  "use cache";
+  cacheTag(TAGS.products, TAGS.services);
+  cacheLife("max");
+  if (!hasDatabase()) {
+    return {
+      products: seedProducts.map((p) => ({ slug: p.slug, updatedAt: null })),
+      services: seedServices.map((s) => ({ slug: s.slug, updatedAt: null })),
+    };
+  }
+  type Row = { slug: string; updated_at: Date | string };
+  const toEntry = (r: Row): SitemapEntry => ({
+    slug: r.slug,
+    updatedAt: new Date(r.updated_at).toISOString(),
+  });
+  const [products, services] = await Promise.all([
+    sql()`select slug, updated_at from products where active = true` as unknown as Promise<Row[]>,
+    sql()`select slug, updated_at from services` as unknown as Promise<Row[]>,
+  ]);
+  return { products: products.map(toEntry), services: services.map(toEntry) };
 }
 
 export async function getSettings(): Promise<BusinessSettings> {

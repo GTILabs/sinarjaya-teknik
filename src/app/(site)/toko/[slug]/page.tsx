@@ -3,11 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PackageCheck, ShieldCheck, Wrench } from "lucide-react";
 import { AddToCartWithQty } from "@/components/add-to-cart";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/json-ld";
 import { ProductCard, productCode } from "@/components/product-card";
 import { ProductImage } from "@/components/product-image";
 import { SectionHeading } from "@/components/section-heading";
 import { getProduct, getProducts } from "@/lib/data";
 import { categoryLabel } from "@/lib/products";
+import { absoluteUrl, clampDescription, pageMetadata } from "@/lib/seo";
 import { formatRupiah, site, waLink } from "@/lib/site";
 
 export async function generateStaticParams() {
@@ -20,10 +22,15 @@ export async function generateMetadata(props: PageProps<"/toko/[slug]">): Promis
   const { slug } = await props.params;
   const product = await getProduct(slug);
   if (!product) return {};
-  return {
+  return pageMetadata({
     title: product.name,
-    description: `${product.description} Harga ${formatRupiah(product.price)}.`,
-  };
+    description: clampDescription(
+      `${product.name} — ${formatRupiah(product.price)}. ${product.description}`,
+    ),
+    path: `/toko/${product.slug}`,
+    image: product.imageUrl,
+    imageAlt: product.name,
+  });
 }
 
 export default async function ProductPage(props: PageProps<"/toko/[slug]">) {
@@ -40,12 +47,16 @@ export default async function ProductPage(props: PageProps<"/toko/[slug]">) {
     "@type": "Product",
     name: product.name,
     description: product.description,
+    image: product.imageUrl ? [product.imageUrl] : [absoluteUrl("/images/ss.jpg")],
+    url: absoluteUrl(`/toko/${product.slug}`),
+    brand: { "@type": "Brand", name: site.name },
     sku: productCode(product),
     category: categoryLabel(product.category),
     offers: {
       "@type": "Offer",
       priceCurrency: "IDR",
       price: product.price,
+      url: absoluteUrl(`/toko/${product.slug}`),
       availability:
         product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
       seller: { "@type": "Organization", name: site.name },
@@ -54,17 +65,20 @@ export default async function ProductPage(props: PageProps<"/toko/[slug]">) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      <JsonLd data={jsonLd} />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Beranda", path: "/" },
+          { name: "Toko", path: "/toko" },
+          { name: product.name, path: `/toko/${product.slug}` },
+        ]}
       />
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <nav aria-label="Breadcrumb" className="font-mono text-xs text-ink/50">
           <Link href="/toko" className="hover:text-ink">
             Toko
           </Link>{" "}
-          / {categoryLabel(product.category)} /{" "}
-          <span className="text-ink/80">{product.name}</span>
+          / {categoryLabel(product.category)} / <span className="text-ink/80">{product.name}</span>
         </nav>
 
         <div className="mt-6 grid gap-10 lg:grid-cols-2">

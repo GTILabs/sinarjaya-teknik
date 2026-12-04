@@ -1,6 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Alias produksi Vercel → domain utama (hindari konten duplikat di mesin pencari).
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "sinarjaya-teknik.vercel.app" }],
+        destination: "https://sinarjayateknik.gtilabs.id/:path*",
+        permanent: true,
+      },
+    ];
+  },
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,

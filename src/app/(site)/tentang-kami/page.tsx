@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { LocalBusinessJsonLd } from "@/components/local-business-jsonld";
 import { PageHero, SectionHeading } from "@/components/section-heading";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tentang Kami",
   description: `${site.name} — penyedia jasa service elektronik panggilan berpengalaman lebih dari ${site.experienceYears} tahun di Bandung & Cimahi.`,
-};
+  path: "/tentang-kami",
+});
 
 const values = [
   ["Jujur", "Diagnosa apa adanya. Kalau unit tidak layak diperbaiki, kami sampaikan."],
@@ -29,25 +31,30 @@ export default function TentangPage() {
         <div className="space-y-5 text-lg leading-relaxed text-ink/75">
           <SectionHeading eyebrow="Cerita kami" title="Teknisi lokal yang datang ke rumah Anda" />
           <p>
-            {site.name} adalah penyedia jasa service elektronik panggilan yang
-            siap melayani perbaikan kulkas, mesin cuci, freezer, showcase dan
-            chiller langsung di tempat Anda — aman dan terpercaya.
+            {site.name} adalah penyedia jasa service elektronik panggilan yang siap melayani
+            perbaikan kulkas, mesin cuci, freezer, showcase dan chiller langsung di tempat Anda —
+            aman dan terpercaya.
           </p>
           <p>
-            Dengan pengalaman lebih dari {site.experienceYears} tahun, teknisi
-            kami terbiasa menangani semua tipe dan merk, baik untuk kebutuhan
-            rumah tangga maupun usaha seperti toko, kafe, dan restoran.
+            Dengan pengalaman lebih dari {site.experienceYears} tahun, teknisi kami terbiasa
+            menangani semua tipe dan merk, baik untuk kebutuhan rumah tangga maupun usaha seperti
+            toko, kafe, dan restoran.
           </p>
           <p>
-            Kini kami juga menyediakan toko sparepart online agar Anda bisa
-            memesan suku cadang dengan harga jelas — dikirim ke alamat atau
-            sekalian dipasang oleh teknisi kami.
+            Kini kami juga menyediakan toko sparepart online agar Anda bisa memesan suku cadang
+            dengan harga jelas — dikirim ke alamat atau sekalian dipasang oleh teknisi kami.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <Link href="/booking" className="rounded-md bg-safety px-6 py-3 text-base font-semibold text-white hover:bg-safety-deep">
+            <Link
+              href="/booking"
+              className="rounded-md bg-safety px-6 py-3 text-base font-semibold text-white hover:bg-safety-deep"
+            >
               Pesan Teknisi
             </Link>
-            <Link href="/toko" className="rounded-md border border-ink/20 px-6 py-3 text-base font-semibold text-ink hover:border-ink">
+            <Link
+              href="/toko"
+              className="rounded-md border border-ink/20 px-6 py-3 text-base font-semibold text-ink hover:border-ink"
+            >
               Toko Sparepart
             </Link>
           </div>

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ShopCatalog } from "@/components/shop-catalog";
 import { PageHero } from "@/components/section-heading";
 import { getProducts } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Toko Sparepart",
   description:
     "Beli sparepart kulkas, mesin cuci, freezer, showcase dan freon online. Kirim ke alamat atau sekalian dipasang teknisi di Bandung & Cimahi.",
-};
+  path: "/toko",
+});
 
 export default async function TokoPage() {
   const products = await getProducts();

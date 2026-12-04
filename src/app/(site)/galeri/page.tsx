@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { GalleryGrid } from "@/components/gallery-grid";
 import { PageHero } from "@/components/section-heading";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Galeri Service",
-  description: "Dokumentasi pekerjaan service kulkas, mesin cuci, freezer dan showcase oleh Sinar Jaya Teknik Bandung.",
-};
+  description:
+    "Dokumentasi pekerjaan service kulkas, mesin cuci, freezer dan showcase oleh Sinar Jaya Teknik Bandung.",
+  path: "/galeri",
+});
 
 export default function GaleriPage() {
   return (

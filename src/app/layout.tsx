@@ -23,7 +23,7 @@ const display = Barlow_Condensed({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    default: "Service Kulkas & Mesin Cuci Bandung | Sinar Jaya Teknik",
     template: `%s | ${site.shortName}`,
   },
   description: site.description,
@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/images/ss.jpg"],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

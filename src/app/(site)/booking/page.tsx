@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { Clock, MessageCircle, ShieldCheck } from "lucide-react";
 import { BookingForm } from "@/components/booking-form";
@@ -6,11 +7,12 @@ import { PageHero } from "@/components/section-heading";
 import { getServices } from "@/lib/data";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Booking Teknisi",
   description:
     "Pesan teknisi service kulkas, mesin cuci, freezer, showcase & chiller ke rumah Anda di Bandung & Cimahi.",
-};
+  path: "/booking",
+});
 
 export default async function BookingPage(props: PageProps<"/booking">) {
   const services = await getServices();

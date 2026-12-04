@@ -3,10 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, MessageCircle } from "lucide-react";
+import { BreadcrumbJsonLd } from "@/components/json-ld";
 import { ProductCard } from "@/components/product-card";
 import { SectionHeading } from "@/components/section-heading";
 import { getProducts, getService, getServices } from "@/lib/data";
 import type { ProductCategory } from "@/lib/products";
+import { clampDescription, pageMetadata } from "@/lib/seo";
 import { formatRupiah, site, waLink } from "@/lib/site";
 
 const relatedCategory: Record<string, ProductCategory[]> = {
@@ -21,17 +23,17 @@ export async function generateStaticParams() {
   return (await getServices()).map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata(
-  props: PageProps<"/layanan/[slug]">,
-): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/layanan/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
   const service = await getService(slug);
   if (!service) return {};
-  return {
+  return pageMetadata({
     title: `${service.name} Panggilan Bandung`,
-    description: service.description,
-    openGraph: { images: [service.image] },
-  };
+    description: clampDescription(service.description),
+    path: `/layanan/${service.slug}`,
+    image: service.image,
+    imageAlt: service.name,
+  });
 }
 
 export default async function ServiceDetailPage(props: PageProps<"/layanan/[slug]">) {
@@ -45,6 +47,13 @@ export default async function ServiceDetailPage(props: PageProps<"/layanan/[slug
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Beranda", path: "/" },
+          { name: "Layanan", path: "/layanan" },
+          { name: service.name, path: `/layanan/${service.slug}` },
+        ]}
+      />
       <section className="bg-ink text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-20">
           <div>
@@ -123,16 +132,16 @@ export default async function ServiceDetailPage(props: PageProps<"/layanan/[slug
               <strong className="text-ink">Area layanan:</strong> {site.area}.
             </li>
             <li>
-              <strong className="text-ink">Biaya pengecekan</strong> dipotong
-              dari total jika perbaikan dilanjutkan.
+              <strong className="text-ink">Biaya pengecekan</strong> dipotong dari total jika
+              perbaikan dilanjutkan.
             </li>
             <li>
-              <strong className="text-ink">Estimasi biaya</strong> disampaikan
-              sebelum pengerjaan — Anda bebas memutuskan.
+              <strong className="text-ink">Estimasi biaya</strong> disampaikan sebelum pengerjaan —
+              Anda bebas memutuskan.
             </li>
             <li>
-              <strong className="text-ink">Garansi</strong> pekerjaan sesuai
-              kesepakatan kedua belah pihak.
+              <strong className="text-ink">Garansi</strong> pekerjaan sesuai kesepakatan kedua belah
+              pihak.
             </li>
           </ul>
         </div>
