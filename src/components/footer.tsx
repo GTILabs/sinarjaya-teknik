@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { MapPin, MessageCircle, Phone } from "lucide-react";
-import { getServices } from "@/lib/data";
+import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
+import { getServices, getSettings } from "@/lib/data";
 import { nav, site, waLink } from "@/lib/site";
 
 export async function Footer() {
-  const services = await getServices();
+  const [services, settings] = await Promise.all([getServices(), getSettings()]);
   return (
     <footer className="mt-24 bg-ink text-white/75">
       <div className="hazard h-2" aria-hidden />
@@ -81,8 +81,14 @@ export async function Footer() {
             </li>
             <li className="flex items-start gap-2">
               <MapPin className="mt-0.5 size-4 shrink-0 text-safety" aria-hidden />
-              {site.area}
+              <span className="whitespace-pre-line">{settings.address || site.area}</span>
             </li>
+            {settings.hours && (
+              <li className="flex items-start gap-2">
+                <Clock className="mt-0.5 size-4 shrink-0 text-safety" aria-hidden />
+                <span className="whitespace-pre-line">{settings.hours}</span>
+              </li>
+            )}
           </ul>
         </div>
       </div>

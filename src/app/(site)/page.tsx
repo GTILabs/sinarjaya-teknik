@@ -13,6 +13,7 @@ import { ProductCard } from "@/components/product-card";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { Faq } from "@/components/faq";
+import { ServiceAreaMap } from "@/components/service-area-map";
 import { getProducts, getServices } from "@/lib/data";
 import { gallery, site, waLink } from "@/lib/site";
 
@@ -280,6 +281,11 @@ export default async function Home() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* AREA LAYANAN */}
+      <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+        <ServiceAreaMap />
       </section>
 
       {/* FAQ */}

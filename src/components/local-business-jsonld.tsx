@@ -1,8 +1,8 @@
-import { getServices } from "@/lib/data";
+import { getServices, getSettings } from "@/lib/data";
 import { site } from "@/lib/site";
 
 export async function LocalBusinessJsonLd() {
-  const services = await getServices();
+  const [services, settings] = await Promise.all([getServices(), getSettings()]);
   const data = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
@@ -12,6 +12,9 @@ export async function LocalBusinessJsonLd() {
     telephone: site.phoneTel,
     image: `${site.url}/images/ss.jpg`,
     logo: `${site.url}/images/lst.png`,
+    ...(settings.address
+      ? { address: { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "ID" } }
+      : {}),
     areaServed: [
       { "@type": "City", name: "Bandung" },
       { "@type": "City", name: "Cimahi" },

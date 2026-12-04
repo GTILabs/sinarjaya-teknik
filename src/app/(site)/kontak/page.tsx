@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { LocalBusinessJsonLd } from "@/components/local-business-jsonld";
 import { PageHero } from "@/components/section-heading";
+import { ServiceAreaMap } from "@/components/service-area-map";
 import { site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -62,6 +63,7 @@ export default function KontakPage() {
             </li>
           ))}
         </ul>
+        <ServiceAreaMap className="mt-10" />
       </section>
     </>
   );
