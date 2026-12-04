@@ -45,7 +45,6 @@ export const metadata: Metadata = {
     description: site.description,
     images: ["/images/ss.jpg"],
   },
-  icons: { icon: "/images/lst.png" },
 };
 
 export const viewport: Viewport = {
