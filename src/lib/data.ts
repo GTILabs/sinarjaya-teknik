@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { requireAdmin } from "@/lib/auth";
 import { hasDatabase, sql } from "@/lib/db";
 import { seedProducts, type AdminProduct, type Product, type ProductCategory } from "@/lib/products";
 import { seedServices, type Service } from "@/lib/services";
@@ -45,8 +46,11 @@ function toAdminProduct(r: ProductRow): AdminProduct {
   };
 }
 
-function toPublic({ id: _id, active: _active, ...p }: AdminProduct): Product {
-  return p;
+function toPublic(p: AdminProduct): Product {
+  const { id, active, ...rest } = p;
+  void id;
+  void active;
+  return rest;
 }
 
 /* ---------- Publik (di-cache, invalidasi via updateTag dari admin) ---------- */
@@ -112,12 +116,14 @@ export async function getSettings(): Promise<BusinessSettings> {
 /* ---------- Admin (tanpa cache, selalu segar) ---------- */
 
 export async function adminListProducts(): Promise<AdminProduct[]> {
+  await requireAdmin();
   if (!hasDatabase()) return seedProducts.map((p, i) => ({ ...p, id: i + 1, active: true }));
   const rows = (await sql()`select * from products order by active desc, name asc`) as ProductRow[];
   return rows.map(toAdminProduct);
 }
 
 export async function adminGetProduct(id: number) {
+  await requireAdmin();
   if (!hasDatabase()) return undefined;
   const rows = (await sql()`select * from products where id = ${id}`) as ProductRow[];
   return rows[0] ? toAdminProduct(rows[0]) : undefined;
