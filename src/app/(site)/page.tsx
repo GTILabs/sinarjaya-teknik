@@ -178,9 +178,12 @@ export default async function Home() {
         <ol className="mt-10 grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="relative bg-white p-7">
-              <span className="absolute top-5 right-6 font-display text-6xl font-extrabold text-ink/[0.06]" aria-hidden>
-                0{i + 1}
-              </span>
+              {/* Angka dekoratif via ::before — bukan konten teks, tidak dibaca pembaca layar */}
+              <span
+                data-step={`0${i + 1}`}
+                className="absolute top-5 right-6 font-display text-6xl font-extrabold text-ink/[0.06] before:content-[attr(data-step)]"
+                aria-hidden
+              />
               <s.icon className="size-8 text-safety" strokeWidth={1.5} aria-hidden />
               <h3 className="mt-5 font-display text-2xl font-bold text-ink uppercase">{s.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/65">{s.body}</p>

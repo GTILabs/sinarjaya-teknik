@@ -8,7 +8,10 @@ export default function NotFound() {
       <Header />
       <main className="flex-1">
         <section className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
-          <p className="font-display text-[8rem] leading-none font-extrabold text-ink/10" aria-hidden>404</p>
+          <p
+            className="font-display text-[8rem] leading-none font-extrabold text-ink/10 before:content-['404']"
+            aria-hidden
+          />
           <h1 className="font-display text-4xl font-bold text-ink uppercase">
             Halaman tidak ditemukan
           </h1>
