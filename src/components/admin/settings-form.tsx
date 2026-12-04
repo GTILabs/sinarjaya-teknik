@@ -37,11 +37,11 @@ export function SettingsForm({ settings }: { settings: BusinessSettings }) {
           hint="Satu baris per hari / rentang hari."
         />
         <TextInput
-          label="Lokasi peta (jika alamat kosong)"
+          label="Lokasi peta"
           name="mapQuery"
           defaultValue={settings.mapQuery}
           onBlur={(e) => setDraft((d) => ({ ...d, mapQuery: e.target.value }))}
-          hint="mis. “Kota Bandung, Jawa Barat” untuk menampilkan area layanan."
+          hint="Paling tepat: koordinat “lat,lng” (klik kanan titik di Google Maps → salin angka koordinat). Bisa juga kata kunci, mis. “Kota Bandung”."
         />
         <div>
           <label htmlFor="mapZoom" className="mb-1.5 block text-sm font-medium text-ink">

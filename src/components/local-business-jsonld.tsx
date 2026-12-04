@@ -1,8 +1,10 @@
 import { getServices, getSettings } from "@/lib/data";
+import { parseCoords } from "@/lib/settings";
 import { site } from "@/lib/site";
 
 export async function LocalBusinessJsonLd() {
   const [services, settings] = await Promise.all([getServices(), getSettings()]);
+  const coords = parseCoords(settings.mapQuery);
   const data = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
@@ -15,6 +17,7 @@ export async function LocalBusinessJsonLd() {
     ...(settings.address
       ? { address: { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "ID" } }
       : {}),
+    ...(coords ? { geo: { "@type": "GeoCoordinates", latitude: coords.lat, longitude: coords.lng } } : {}),
     areaServed: [
       { "@type": "City", name: "Bandung" },
       { "@type": "City", name: "Cimahi" },
