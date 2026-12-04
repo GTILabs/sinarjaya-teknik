@@ -133,7 +133,7 @@ export function CheckoutForm() {
                   />
                   {o.label}
                 </span>
-                <span className="pl-6 text-xs text-ink/55">{o.note}</span>
+                <span className="pl-6 text-xs text-ink/65">{o.note}</span>
               </label>
             ))}
           </div>

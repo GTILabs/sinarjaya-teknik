@@ -19,7 +19,7 @@ async function NewProduct() {
   await requireAdmin();
   return (
     <>
-      <Link href="/admin" className="text-sm text-ink/60 hover:text-ink">
+      <Link href="/admin" className="text-sm text-ink/65 hover:text-ink">
         ← Semua produk
       </Link>
       <h1 className="mt-2 font-display text-4xl font-bold text-ink uppercase">Tambah produk</h1>

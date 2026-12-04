@@ -25,7 +25,7 @@ async function EditProduct({ params }: { params: PageProps<"/admin/produk/[id]">
 
   return (
     <>
-      <Link href="/admin" className="text-sm text-ink/60 hover:text-ink">
+      <Link href="/admin" className="text-sm text-ink/65 hover:text-ink">
         ← Semua produk
       </Link>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-4">

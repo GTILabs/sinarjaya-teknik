@@ -54,7 +54,7 @@ export default function PanelLayout({ children }: LayoutProps<"/admin">) {
         </div>
       </header>
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <Suspense fallback={<p className="text-sm text-ink/50">Memuat…</p>}>
+        <Suspense fallback={<p className="text-sm text-ink/65">Memuat…</p>}>
           <AdminGate>{children}</AdminGate>
         </Suspense>
       </div>

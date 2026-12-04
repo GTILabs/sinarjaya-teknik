@@ -24,7 +24,7 @@ export function Field({
         {label}
       </label>
       {children(id)}
-      {hint && !error && <p className="mt-1 text-xs text-ink/50">{hint}</p>}
+      {hint && !error && <p className="mt-1 text-xs text-ink/65">{hint}</p>}
       {error && (
         <p id={`${id}-error`} className="mt-1 text-xs font-medium text-danger">
           {error}

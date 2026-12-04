@@ -28,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
           code={productCode(product)}
         />
         {discount > 0 && (
-          <span className="absolute top-3 left-3 rounded bg-safety px-2 py-0.5 font-mono text-xs font-semibold text-white">
+          <span className="absolute top-3 left-3 rounded bg-safety px-2 py-0.5 font-mono text-xs font-semibold text-ink">
             -{discount}%
           </span>
         )}
@@ -39,7 +39,7 @@ export function ProductCard({ product }: { product: Product }) {
         )}
       </Link>
       <div className="flex flex-1 flex-col gap-1 p-4">
-        <p className="font-mono text-[10px] tracking-widest text-ink/50 uppercase">
+        <p className="font-mono text-[10px] tracking-widest text-ink/65 uppercase">
           {categoryLabel(product.category)}
         </p>
         <h3 className="leading-snug font-semibold text-ink">
@@ -53,7 +53,7 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="mt-auto flex flex-col gap-3 pt-3 sm:flex-row sm:items-end sm:justify-between sm:gap-2">
           <div>
             {product.compareAt && (
-              <p className="text-xs text-ink/40 line-through">
+              <p className="text-xs text-ink/65 line-through">
                 {formatRupiah(product.compareAt)}
               </p>
             )}

@@ -12,7 +12,7 @@ export default function LoginPage() {
           <Image src="/images/lst.png" alt="" width={44} height={44} />
           <div>
             <p className="font-display text-2xl font-bold text-ink uppercase">Admin Panel</p>
-            <p className="font-mono text-[11px] tracking-widest text-ink/50 uppercase">
+            <p className="font-mono text-[11px] tracking-widest text-ink/65 uppercase">
               Sinar Jaya Teknik
             </p>
           </div>

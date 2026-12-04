@@ -74,7 +74,7 @@ export default async function ProductPage(props: PageProps<"/toko/[slug]">) {
         ]}
       />
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <nav aria-label="Breadcrumb" className="font-mono text-xs text-ink/50">
+        <nav aria-label="Breadcrumb" className="font-mono text-xs text-ink/65">
           <Link href="/toko" className="hover:text-ink">
             Toko
           </Link>{" "}
@@ -104,12 +104,12 @@ export default async function ProductPage(props: PageProps<"/toko/[slug]">) {
                 {formatRupiah(product.price)}
               </p>
               {product.compareAt && (
-                <p className="pb-1 text-ink/40 line-through">{formatRupiah(product.compareAt)}</p>
+                <p className="pb-1 text-ink/65 line-through">{formatRupiah(product.compareAt)}</p>
               )}
-              <p className="pb-1 text-sm text-ink/50">/ {product.unit}</p>
+              <p className="pb-1 text-sm text-ink/65">/ {product.unit}</p>
             </div>
 
-            <p className="mt-2 font-mono text-xs text-ink/60">
+            <p className="mt-2 font-mono text-xs text-ink/65">
               {product.stock > 0 ? (
                 <>
                   Stok: <span className="font-semibold text-ink">{product.stock}</span>{" "}
@@ -124,11 +124,11 @@ export default async function ProductPage(props: PageProps<"/toko/[slug]">) {
 
             <dl className="mt-6 divide-y divide-ink/10 rounded-lg border border-ink/10 bg-white text-sm">
               <div className="flex gap-4 p-4">
-                <dt className="w-28 shrink-0 text-ink/50">Kompatibel</dt>
+                <dt className="w-28 shrink-0 text-ink/65">Kompatibel</dt>
                 <dd className="text-ink">{product.compatible}</dd>
               </div>
               <div className="flex gap-4 p-4">
-                <dt className="w-28 shrink-0 text-ink/50">Kode</dt>
+                <dt className="w-28 shrink-0 text-ink/65">Kode</dt>
                 <dd className="font-mono text-ink">{productCode(product)}</dd>
               </div>
             </dl>

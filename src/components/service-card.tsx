@@ -30,7 +30,7 @@ export function ServiceCard({ service, index }: { service: Service; index: numbe
         </h3>
         <p className="mt-1 text-sm text-ink/65">{service.short}</p>
         <div className="mt-auto flex items-center justify-between pt-5">
-          <p className="font-mono text-xs text-ink/60">
+          <p className="font-mono text-xs text-ink/65">
             Cek mulai{" "}
             <span className="font-semibold text-ink">{formatRupiah(service.checkFee)}</span>
           </p>

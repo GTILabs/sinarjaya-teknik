@@ -101,7 +101,7 @@ export default async function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/booking"
-                className="inline-flex items-center gap-2 rounded-md bg-safety px-6 py-3.5 font-semibold text-white transition-colors hover:bg-safety-deep"
+                className="inline-flex items-center gap-2 rounded-md bg-safety px-6 py-3.5 font-semibold text-ink transition-colors hover:bg-safety-bright"
               >
                 Pesan Teknisi <ArrowRight className="size-4" aria-hidden />
               </Link>
@@ -161,7 +161,7 @@ export default async function Home() {
                 className="object-cover"
               />
               <div className="absolute inset-x-3 bottom-3 rounded-md bg-white p-3 text-ink shadow-lg">
-                <p className="font-mono text-[10px] tracking-widest text-ink/50 uppercase">
+                <p className="font-mono text-[10px] tracking-widest text-ink/65 uppercase">
                   Area layanan
                 </p>
                 <p className="font-semibold">Bandung · Cimahi · sekitarnya</p>
@@ -178,7 +178,7 @@ export default async function Home() {
         <ol className="mt-10 grid gap-px overflow-hidden rounded-lg border border-ink/10 bg-ink/10 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="relative bg-white p-7">
-              <span className="absolute top-5 right-6 font-display text-6xl font-extrabold text-ink/[0.06]">
+              <span className="absolute top-5 right-6 font-display text-6xl font-extrabold text-ink/[0.06]" aria-hidden>
                 0{i + 1}
               </span>
               <s.icon className="size-8 text-safety" strokeWidth={1.5} aria-hidden />
@@ -309,14 +309,14 @@ export default async function Home() {
 
       {/* CTA */}
       <section className="mx-auto mt-20 max-w-7xl px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-xl bg-safety px-6 py-12 text-white sm:px-12">
+        <div className="relative overflow-hidden rounded-xl bg-safety px-6 py-12 text-ink sm:px-12">
           <div className="blueprint absolute inset-0 opacity-60" aria-hidden />
           <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div>
               <h2 className="font-display text-4xl leading-none font-bold uppercase sm:text-5xl">
                 Konsultasi gratis sekarang
               </h2>
-              <p className="mt-3 max-w-xl text-white/85">
+              <p className="mt-3 max-w-xl text-ink/90">
                 Ceritakan keluhan unit Anda, admin kami bantu cek kemungkinan kerusakan dan estimasi
                 biayanya.
               </p>

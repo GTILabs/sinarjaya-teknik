@@ -80,7 +80,7 @@ export default async function ServiceDetailPage(props: PageProps<"/layanan/[slug
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href={`/booking?layanan=${service.slug}`}
-                className="rounded-md bg-safety px-6 py-3.5 font-semibold text-white hover:bg-safety-deep"
+                className="rounded-md bg-safety px-6 py-3.5 font-semibold text-ink hover:bg-safety-bright"
               >
                 Booking Teknisi
               </Link>

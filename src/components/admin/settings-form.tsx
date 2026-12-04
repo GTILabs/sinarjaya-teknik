@@ -57,7 +57,7 @@ export function SettingsForm({ settings }: { settings: BusinessSettings }) {
             onChange={(e) => setDraft((d) => ({ ...d, mapZoom: Number(e.target.value) }))}
             className="w-full accent-[var(--color-safety)]"
           />
-          <p className="mt-1 text-xs text-ink/50">10–12 untuk area kota, 15–17 untuk titik alamat.</p>
+          <p className="mt-1 text-xs text-ink/65">10–12 untuk area kota, 15–17 untuk titik alamat.</p>
         </div>
         <div className="flex items-center gap-3">
           <Button type="submit" variant="primary" isPending={pending}>

@@ -47,7 +47,7 @@ export default function TentangPage() {
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href="/booking"
-              className="rounded-md bg-safety px-6 py-3 text-base font-semibold text-white hover:bg-safety-deep"
+              className="rounded-md bg-safety px-6 py-3 text-base font-semibold text-ink hover:bg-safety-bright"
             >
               Pesan Teknisi
             </Link>

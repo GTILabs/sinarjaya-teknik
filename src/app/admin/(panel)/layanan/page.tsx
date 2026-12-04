@@ -22,7 +22,7 @@ async function ServiceList() {
   return (
     <>
       <h1 className="font-display text-4xl font-bold text-ink uppercase">Layanan</h1>
-      <p className="text-sm text-ink/60">Biaya pengecekan, ringkasan & keluhan yang ditangani.</p>
+      <p className="text-sm text-ink/65">Biaya pengecekan, ringkasan & keluhan yang ditangani.</p>
       <div className="mt-6 space-y-6">
         {services.map((s) => (
           <section key={s.slug} className="rounded-lg bg-white p-6 ring-1 ring-ink/10">

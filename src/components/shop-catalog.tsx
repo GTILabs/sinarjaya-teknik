@@ -49,7 +49,7 @@ export function ShopCatalog({ products }: { products: Product[] }) {
         <div className="flex gap-3">
           <label className="relative flex-1 lg:w-64">
             <span className="sr-only">Cari sparepart</span>
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink/40" aria-hidden />
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink/65" aria-hidden />
             <input
               type="search"
               value={query}
@@ -73,7 +73,7 @@ export function ShopCatalog({ products }: { products: Product[] }) {
         </div>
       </div>
 
-      <p className="mt-6 font-mono text-xs text-ink/50" aria-live="polite">
+      <p className="mt-6 font-mono text-xs text-ink/65" aria-live="polite">
         {result.length} produk
       </p>
 
@@ -88,7 +88,7 @@ export function ShopCatalog({ products }: { products: Product[] }) {
           <p className="font-display text-2xl font-bold text-ink uppercase">
             Sparepart tidak ditemukan
           </p>
-          <p className="mt-2 text-sm text-ink/60">
+          <p className="mt-2 text-sm text-ink/65">
             Coba kata kunci lain, atau tanyakan ketersediaan lewat WhatsApp — banyak
             stok yang belum tercantum di katalog.
           </p>

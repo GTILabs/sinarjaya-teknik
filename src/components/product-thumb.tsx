@@ -37,7 +37,7 @@ export function ProductThumb({
         strokeWidth={1.25}
         aria-hidden
       />
-      <span className="absolute bottom-2 left-2 font-mono text-[10px] tracking-widest text-ink/50 uppercase">
+      <span className="absolute bottom-2 left-2 font-mono text-[10px] tracking-widest text-ink/65 uppercase">
         {code}
       </span>
     </div>

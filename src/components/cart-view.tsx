@@ -14,10 +14,10 @@ export function EmptyCart() {
       <p className="mt-4 font-display text-2xl font-bold text-ink uppercase">
         Keranjang masih kosong
       </p>
-      <p className="mt-2 text-sm text-ink/60">Cari sparepart yang Anda butuhkan di toko kami.</p>
+      <p className="mt-2 text-sm text-ink/65">Cari sparepart yang Anda butuhkan di toko kami.</p>
       <Link
         href="/toko"
-        className="mt-6 inline-block rounded-md bg-safety px-6 py-3 font-semibold text-white hover:bg-safety-deep"
+        className="mt-6 inline-block rounded-md bg-safety px-6 py-3 font-semibold text-ink hover:bg-safety-bright"
       >
         Ke Toko Sparepart
       </Link>
@@ -52,7 +52,7 @@ export function CartView() {
                 >
                   {item.name}
                 </Link>
-                <p className="font-mono text-[11px] text-ink/50">{productCode(item)}</p>
+                <p className="font-mono text-[11px] text-ink/65">{productCode(item)}</p>
                 <p className="mt-1 text-sm text-ink/70">{formatRupiah(item.price)}</p>
               </div>
               <div className="flex items-center justify-between gap-4 sm:justify-end">
@@ -80,7 +80,7 @@ export function CartView() {
                 <button
                   type="button"
                   onClick={() => cart.remove(item.slug)}
-                  className="grid size-9 place-items-center rounded text-ink/40 hover:bg-danger/10 hover:text-danger"
+                  className="grid size-9 place-items-center rounded text-ink/65 hover:bg-danger/10 hover:text-danger"
                   aria-label={`Hapus ${item.name}`}
                 >
                   <Trash2 className="size-4" />
@@ -109,7 +109,7 @@ export function CartView() {
         </dl>
         <Link
           href="/checkout"
-          className="mt-6 block rounded-md bg-safety py-3.5 text-center font-semibold text-white hover:bg-safety-deep"
+          className="mt-6 block rounded-md bg-safety py-3.5 text-center font-semibold text-ink hover:bg-safety-bright"
         >
           Lanjut Checkout
         </Link>

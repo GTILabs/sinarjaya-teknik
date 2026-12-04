@@ -48,7 +48,7 @@ export function Header() {
               <span className="block font-display text-xl font-bold tracking-tight text-ink uppercase">
                 Sinar Jaya Teknik
               </span>
-              <span className="block font-mono text-[10px] tracking-[0.2em] text-ink/60 uppercase">
+              <span className="block font-mono text-[10px] tracking-[0.2em] text-ink/65 uppercase">
                 Bandung · sejak 10+ th
               </span>
             </span>
@@ -78,14 +78,14 @@ export function Header() {
             >
               <ShoppingCart className="size-5" aria-hidden />
               {count > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 grid min-w-5 place-items-center rounded-full bg-safety px-1 font-mono text-[11px] font-semibold text-white">
+                <span className="absolute -top-1.5 -right-1.5 grid min-w-5 place-items-center rounded-full bg-safety px-1 font-mono text-[11px] font-semibold text-ink">
                   {count}
                 </span>
               )}
             </Link>
             <Link
               href="/booking"
-              className="hidden rounded-md bg-safety px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-safety-deep sm:inline-block"
+              className="hidden rounded-md bg-safety px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-safety-bright sm:inline-block"
             >
               Pesan Teknisi
             </Link>

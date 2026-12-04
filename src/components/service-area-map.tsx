@@ -1,4 +1,5 @@
 import { Clock, ExternalLink, MapPin, Navigation } from "lucide-react";
+import { MapEmbed } from "@/components/map-embed";
 import { getSettings } from "@/lib/data";
 import { site } from "@/lib/site";
 import { mapEmbedUrl, mapLinkUrl } from "@/lib/settings";
@@ -7,6 +8,7 @@ import { mapEmbedUrl, mapLinkUrl } from "@/lib/settings";
 export async function ServiceAreaMap({ className = "" }: { className?: string }) {
   const settings = await getSettings();
   const hours = settings.hours.split("\n").filter(Boolean);
+  const mapLabel = settings.address.split(/[,\n]/)[0]?.trim() || "Bandung & Cimahi";
 
   return (
     <div
@@ -65,13 +67,11 @@ export async function ServiceAreaMap({ className = "" }: { className?: string })
         </a>
       </div>
 
-      <iframe
+      <MapEmbed
         title={`Peta area layanan ${site.name}`}
         src={mapEmbedUrl(settings)}
-        className="h-[360px] w-full border-0 lg:h-full lg:min-h-[420px]"
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        allowFullScreen
+        label={mapLabel}
+        className="h-[360px] w-full lg:h-full lg:min-h-[420px]"
       />
     </div>
   );

@@ -40,11 +40,11 @@ async function ProductList({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl font-bold text-ink uppercase">Produk</h1>
-          <p className="text-sm text-ink/60">{products.length} produk sparepart</p>
+          <p className="text-sm text-ink/65">{products.length} produk sparepart</p>
         </div>
         <Link
           href="/admin/produk/baru"
-          className="inline-flex items-center gap-2 rounded-md bg-safety px-4 py-2.5 text-sm font-semibold text-white hover:bg-safety-deep"
+          className="inline-flex items-center gap-2 rounded-md bg-safety px-4 py-2.5 text-sm font-semibold text-ink hover:bg-safety-bright"
         >
           <Plus className="size-4" aria-hidden /> Tambah produk
         </Link>
@@ -61,7 +61,7 @@ async function ProductList({
 
       <div className="mt-6 overflow-x-auto rounded-lg bg-white ring-1 ring-ink/10">
         <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="border-b border-ink/10 font-mono text-[11px] tracking-wider text-ink/50 uppercase">
+          <thead className="border-b border-ink/10 font-mono text-[11px] tracking-wider text-ink/65 uppercase">
             <tr>
               <th className="px-4 py-3 font-normal">Produk</th>
               <th className="px-4 py-3 font-normal">Kategori</th>
@@ -87,7 +87,7 @@ async function ProductList({
                     </div>
                     <div>
                       <p className="font-medium text-ink">{p.name}</p>
-                      <p className="font-mono text-[11px] text-ink/45">{productCode(p)}</p>
+                      <p className="font-mono text-[11px] text-ink/65">{productCode(p)}</p>
                     </div>
                   </div>
                 </td>
@@ -103,7 +103,7 @@ async function ProductList({
                 <td className="px-4 py-3">
                   <div className="flex flex-wrap gap-1">
                     <span
-                      className={`rounded px-2 py-0.5 text-[11px] font-medium ${p.active ? "bg-success/15 text-ink" : "bg-ink/10 text-ink/60"}`}
+                      className={`rounded px-2 py-0.5 text-[11px] font-medium ${p.active ? "bg-success/15 text-ink" : "bg-ink/10 text-ink/65"}`}
                     >
                       {p.active ? "Tampil" : "Disembunyikan"}
                     </span>

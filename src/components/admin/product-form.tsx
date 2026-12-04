@@ -128,7 +128,7 @@ export function ProductForm({ product }: { product?: AdminProduct }) {
               className="block w-full text-sm text-ink/70 file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-2 file:text-sm file:font-medium file:text-white"
             />
           </label>
-          <p className="mt-1 text-xs text-ink/50">JPG/PNG/WEBP, maks. 3 MB. Latar putih terlihat paling rapi.</p>
+          <p className="mt-1 text-xs text-ink/65">JPG/PNG/WEBP, maks. 3 MB. Latar putih terlihat paling rapi.</p>
           {fe.image && <p className="mt-1 text-xs font-medium text-danger">{fe.image}</p>}
           {product?.imageUrl && (
             <label className="mt-3 flex items-center gap-2 text-sm text-ink/70">
@@ -148,7 +148,7 @@ export function ProductForm({ product }: { product?: AdminProduct }) {
             />
             <span>
               <span className="font-medium text-ink">Tampilkan di toko</span>
-              <span className="block text-xs text-ink/50">Matikan untuk menyembunyikan sementara.</span>
+              <span className="block text-xs text-ink/65">Matikan untuk menyembunyikan sementara.</span>
             </span>
           </label>
           <label className="flex items-start gap-3 text-sm">
@@ -160,7 +160,7 @@ export function ProductForm({ product }: { product?: AdminProduct }) {
             />
             <span>
               <span className="font-medium text-ink">Produk unggulan</span>
-              <span className="block text-xs text-ink/50">Tampil di beranda & urutan teratas.</span>
+              <span className="block text-xs text-ink/65">Tampil di beranda & urutan teratas.</span>
             </span>
           </label>
         </div>
