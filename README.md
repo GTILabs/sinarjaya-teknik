@@ -52,7 +52,7 @@ Katalog awal masih **data contoh** — ganti lewat panel admin sebelum dipromosi
 ```bash
 vercel env add ADMIN_PASSWORD production   # isi password admin
 vercel env pull .env.local                 # tarik env untuk lokal
-npm run db:setup                           # buat tabel & isi data awal (idempotent)
+bun run db:setup                           # buat tabel & isi data awal (idempotent)
 ```
 
 Untuk dev lokal, taruh `ADMIN_PASSWORD` & `SESSION_SECRET` di `.env.development.local`
@@ -61,8 +61,8 @@ Untuk dev lokal, taruh `ADMIN_PASSWORD` & `SESSION_SECRET` di `.env.development.
 ## Menjalankan
 
 ```bash
-npm install
-npm run dev     # http://localhost:3000
-npm run build && npm start
-npm run lint
+bun install
+bun dev         # http://localhost:3000
+bun run build && bun start
+bun run lint
 ```
