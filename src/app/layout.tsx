@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
 import { Providers } from "@/components/providers";
-import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -62,12 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <Providers>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <WhatsAppFab />
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

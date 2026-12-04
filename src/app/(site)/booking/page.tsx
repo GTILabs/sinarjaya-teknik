@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Clock, MessageCircle, ShieldCheck } from "lucide-react";
 import { BookingForm } from "@/components/booking-form";
 import { PageHero } from "@/components/section-heading";
+import { getServices } from "@/lib/data";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
     "Pesan teknisi service kulkas, mesin cuci, freezer, showcase & chiller ke rumah Anda di Bandung & Cimahi.",
 };
 
-export default function BookingPage(props: PageProps<"/booking">) {
+export default async function BookingPage(props: PageProps<"/booking">) {
+  const services = await getServices();
   return (
     <>
       <PageHero
@@ -21,8 +23,8 @@ export default function BookingPage(props: PageProps<"/booking">) {
       />
       <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.6fr_1fr]">
         <div className="rounded-lg bg-white p-6 ring-1 ring-ink/10 sm:p-8">
-          <Suspense fallback={<BookingForm />}>
-            <BookingForm searchParams={props.searchParams} />
+          <Suspense fallback={<BookingForm services={services} />}>
+            <BookingForm services={services} searchParams={props.searchParams} />
           </Suspense>
         </div>
         <aside className="space-y-4">

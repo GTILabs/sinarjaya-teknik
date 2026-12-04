@@ -4,11 +4,11 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { inputClass } from "@/components/form-field";
 import { ProductCard } from "@/components/product-card";
-import { categories, products, type ProductCategory } from "@/lib/products";
+import { categories, type Product, type ProductCategory } from "@/lib/products";
 
 type Sort = "populer" | "termurah" | "termahal";
 
-export function ShopCatalog() {
+export function ShopCatalog({ products }: { products: Product[] }) {
   const [category, setCategory] = useState<ProductCategory | "semua">("semua");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("populer");
@@ -25,7 +25,7 @@ export function ShopCatalog() {
     if (sort === "termurah") return list.toSorted((a, b) => a.price - b.price);
     if (sort === "termahal") return list.toSorted((a, b) => b.price - a.price);
     return list.toSorted((a, b) => Number(!!b.featured) - Number(!!a.featured));
-  }, [category, query, sort]);
+  }, [products, category, query, sort]);
 
   const tabs = [{ id: "semua" as const, label: "Semua" }, ...categories];
 

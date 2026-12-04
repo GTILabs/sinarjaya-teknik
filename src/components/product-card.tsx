@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { AddToCartButton } from "@/components/add-to-cart";
-import { ProductThumb } from "@/components/product-thumb";
+import { ProductImage } from "@/components/product-image";
 import { categoryLabel, type Product } from "@/lib/products";
 import { formatRupiah } from "@/lib/site";
 
-export function productCode(p: Product) {
+export function productCode(p: Pick<Product, "slug">) {
   const base = p.slug
     .split("-")
     .slice(0, 2)
@@ -21,7 +21,12 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-lg border border-ink/10 bg-white transition-shadow hover:shadow-[0_8px_30px_-12px_oklch(0.24_0.045_255/0.35)]">
       <Link href={`/toko/${product.slug}`} className="block">
-        <ProductThumb category={product.category} code={productCode(product)} />
+        <ProductImage
+          imageUrl={product.imageUrl}
+          category={product.category}
+          name={product.name}
+          code={productCode(product)}
+        />
         {discount > 0 && (
           <span className="absolute top-3 left-3 rounded bg-safety px-2 py-0.5 font-mono text-xs font-semibold text-white">
             -{discount}%

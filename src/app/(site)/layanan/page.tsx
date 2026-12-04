@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
-import { services } from "@/lib/services";
+import { getServices } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Layanan Service",
@@ -9,7 +9,8 @@ export const metadata: Metadata = {
     "Service panggilan kulkas, mesin cuci, freezer, showcase dan chiller semua merk di Bandung & Cimahi.",
 };
 
-export default function LayananPage() {
+export default async function LayananPage() {
+  const services = await getServices();
   return (
     <>
       <PageHero

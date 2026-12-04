@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { productCode } from "@/components/product-card";
-import { ProductThumb } from "@/components/product-thumb";
+import { ProductImage } from "@/components/product-image";
 import { cart, useCart } from "@/lib/cart-store";
 import { formatRupiah } from "@/lib/site";
 
@@ -33,49 +33,55 @@ export function CartView() {
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
       <ul className="divide-y divide-ink/10 rounded-lg border border-ink/10 bg-white">
-        {items.map(({ product, qty, subtotal }) => (
-          <li key={product.slug} className="flex gap-4 p-4">
-            <Link href={`/toko/${product.slug}`} className="w-20 shrink-0 overflow-hidden rounded sm:w-24">
-              <ProductThumb category={product.category} code="" />
+        {items.map((item) => (
+          <li key={item.slug} className="flex gap-4 p-4">
+            <Link href={`/toko/${item.slug}`} className="w-20 shrink-0 overflow-hidden rounded sm:w-24">
+              <ProductImage
+                imageUrl={item.imageUrl}
+                category={item.category}
+                name={item.name}
+                code=""
+                sizes="96px"
+              />
             </Link>
             <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
               <div className="flex-1">
                 <Link
-                  href={`/toko/${product.slug}`}
+                  href={`/toko/${item.slug}`}
                   className="font-semibold text-ink hover:text-safety-deep"
                 >
-                  {product.name}
+                  {item.name}
                 </Link>
-                <p className="font-mono text-[11px] text-ink/50">{productCode(product)}</p>
-                <p className="mt-1 text-sm text-ink/70">{formatRupiah(product.price)}</p>
+                <p className="font-mono text-[11px] text-ink/50">{productCode(item)}</p>
+                <p className="mt-1 text-sm text-ink/70">{formatRupiah(item.price)}</p>
               </div>
               <div className="flex items-center justify-between gap-4 sm:justify-end">
                 <div className="flex items-center rounded-md border border-ink/15">
                   <button
                     type="button"
                     className="grid size-9 place-items-center disabled:opacity-30"
-                    onClick={() => cart.setQty(product.slug, qty - 1)}
-                    aria-label={`Kurangi ${product.name}`}
+                    onClick={() => cart.setQty(item.slug, item.qty - 1)}
+                    aria-label={`Kurangi ${item.name}`}
                   >
                     <Minus className="size-3.5" />
                   </button>
-                  <span className="w-8 text-center font-mono tabular-nums">{qty}</span>
+                  <span className="w-8 text-center font-mono tabular-nums">{item.qty}</span>
                   <button
                     type="button"
                     className="grid size-9 place-items-center disabled:opacity-30"
-                    onClick={() => cart.setQty(product.slug, qty + 1)}
-                    disabled={qty >= product.stock}
-                    aria-label={`Tambah ${product.name}`}
+                    onClick={() => cart.setQty(item.slug, item.qty + 1)}
+                    disabled={item.qty >= item.stock}
+                    aria-label={`Tambah ${item.name}`}
                   >
                     <Plus className="size-3.5" />
                   </button>
                 </div>
-                <p className="w-28 text-right font-semibold text-ink">{formatRupiah(subtotal)}</p>
+                <p className="w-28 text-right font-semibold text-ink">{formatRupiah(item.subtotal)}</p>
                 <button
                   type="button"
-                  onClick={() => cart.remove(product.slug)}
+                  onClick={() => cart.remove(item.slug)}
                   className="grid size-9 place-items-center rounded text-ink/40 hover:bg-danger/10 hover:text-danger"
-                  aria-label={`Hapus ${product.name}`}
+                  aria-label={`Hapus ${item.name}`}
                 >
                   <Trash2 className="size-4" />
                 </button>

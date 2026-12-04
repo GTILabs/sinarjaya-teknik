@@ -4,18 +4,21 @@ import { notFound } from "next/navigation";
 import { PackageCheck, ShieldCheck, Wrench } from "lucide-react";
 import { AddToCartWithQty } from "@/components/add-to-cart";
 import { ProductCard, productCode } from "@/components/product-card";
-import { ProductThumb } from "@/components/product-thumb";
+import { ProductImage } from "@/components/product-image";
 import { SectionHeading } from "@/components/section-heading";
-import { categoryLabel, getProduct, products } from "@/lib/products";
+import { getProduct, getProducts } from "@/lib/data";
+import { categoryLabel } from "@/lib/products";
 import { formatRupiah, site, waLink } from "@/lib/site";
 
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  const list = await getProducts();
+  // Cache Components butuh minimal satu param; slug lain dirender saat diminta.
+  return list.length ? list.map((p) => ({ slug: p.slug })) : [{ slug: "contoh" }];
 }
 
 export async function generateMetadata(props: PageProps<"/toko/[slug]">): Promise<Metadata> {
   const { slug } = await props.params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) return {};
   return {
     title: product.name,
@@ -25,10 +28,10 @@ export async function generateMetadata(props: PageProps<"/toko/[slug]">): Promis
 
 export default async function ProductPage(props: PageProps<"/toko/[slug]">) {
   const { slug } = await props.params;
-  const product = getProduct(slug);
+  const product = await getProduct(slug);
   if (!product) notFound();
 
-  const related = products
+  const related = (await getProducts())
     .filter((p) => p.category === product.category && p.slug !== product.slug)
     .slice(0, 4);
 
@@ -66,7 +69,15 @@ export default async function ProductPage(props: PageProps<"/toko/[slug]">) {
 
         <div className="mt-6 grid gap-10 lg:grid-cols-2">
           <div className="overflow-hidden rounded-lg ring-1 ring-ink/10">
-            <ProductThumb category={product.category} code={productCode(product)} size="lg" />
+            <ProductImage
+              imageUrl={product.imageUrl}
+              category={product.category}
+              name={product.name}
+              code={productCode(product)}
+              size="lg"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              priority
+            />
           </div>
 
           <div>

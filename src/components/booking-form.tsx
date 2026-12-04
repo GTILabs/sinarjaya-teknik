@@ -4,15 +4,21 @@ import { use } from "react";
 import { Button, toast } from "@heroui/react";
 import { Send } from "lucide-react";
 import { SelectInput, TextArea, TextInput } from "@/components/form-field";
-import { services } from "@/lib/services";
+import type { Service } from "@/lib/services";
 import { waLink } from "@/lib/site";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-export function BookingForm({ searchParams }: { searchParams?: SearchParams }) {
+export function BookingForm({
+  services,
+  searchParams,
+}: {
+  services: Service[];
+  searchParams?: SearchParams;
+}) {
   const params = searchParams ? use(searchParams) : {};
   const preset = typeof params.layanan === "string" ? params.layanan : "";
-  const initial = services.some((s) => s.slug === preset) ? preset : services[0].slug;
+  const initial = services.some((s) => s.slug === preset) ? preset : services[0]?.slug ?? "";
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();

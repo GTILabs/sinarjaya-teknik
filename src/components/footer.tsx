@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
-import { services } from "@/lib/services";
+import { getServices } from "@/lib/data";
 import { nav, site, waLink } from "@/lib/site";
 
-export function Footer() {
+export async function Footer() {
+  const services = await getServices();
   return (
     <footer className="mt-24 bg-ink text-white/75">
       <div className="hazard h-2" aria-hidden />

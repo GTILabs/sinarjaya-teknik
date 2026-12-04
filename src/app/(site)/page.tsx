@@ -13,8 +13,7 @@ import { ProductCard } from "@/components/product-card";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceCard } from "@/components/service-card";
 import { Faq } from "@/components/faq";
-import { products } from "@/lib/products";
-import { services } from "@/lib/services";
+import { getProducts, getServices } from "@/lib/data";
 import { gallery, site, waLink } from "@/lib/site";
 
 const steps = [
@@ -58,7 +57,8 @@ const reasons = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const [products, services] = await Promise.all([getProducts(), getServices()]);
   const featured = products.filter((p) => p.featured).slice(0, 4);
 
   return (
@@ -99,7 +99,7 @@ export default function Home() {
             <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-6">
               {[
                 [`${site.experienceYears}+`, "Tahun pengalaman"],
-                ["5", "Jenis layanan"],
+                [String(services.length), "Jenis layanan"],
                 ["100%", "Bergaransi"],
               ].map(([n, l]) => (
                 <div key={l}>

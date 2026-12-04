@@ -5,8 +5,8 @@ import { notFound } from "next/navigation";
 import { Check, MessageCircle } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { SectionHeading } from "@/components/section-heading";
-import { products, type ProductCategory } from "@/lib/products";
-import { getService, services } from "@/lib/services";
+import { getProducts, getService, getServices } from "@/lib/data";
+import type { ProductCategory } from "@/lib/products";
 import { formatRupiah, site, waLink } from "@/lib/site";
 
 const relatedCategory: Record<string, ProductCategory[]> = {
@@ -17,15 +17,15 @@ const relatedCategory: Record<string, ProductCategory[]> = {
   "service-chiller": ["freon", "umum"],
 };
 
-export function generateStaticParams() {
-  return services.map((s) => ({ slug: s.slug }));
+export async function generateStaticParams() {
+  return (await getServices()).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata(
   props: PageProps<"/layanan/[slug]">,
 ): Promise<Metadata> {
   const { slug } = await props.params;
-  const service = getService(slug);
+  const service = await getService(slug);
   if (!service) return {};
   return {
     title: `${service.name} Panggilan Bandung`,
@@ -36,10 +36,10 @@ export async function generateMetadata(
 
 export default async function ServiceDetailPage(props: PageProps<"/layanan/[slug]">) {
   const { slug } = await props.params;
-  const service = getService(slug);
+  const service = await getService(slug);
   if (!service) notFound();
 
-  const related = products
+  const related = (await getProducts())
     .filter((p) => relatedCategory[service.slug]?.includes(p.category))
     .slice(0, 4);
 

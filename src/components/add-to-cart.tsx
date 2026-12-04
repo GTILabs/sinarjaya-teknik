@@ -23,7 +23,7 @@ export function AddToCartButton({
       fullWidth={fullWidth}
       isDisabled={soldOut}
       onPress={() => {
-        cart.add(product.slug, 1);
+        cart.add(product, 1);
         toast.success(`${product.name} masuk keranjang`);
       }}
     >
@@ -71,7 +71,7 @@ export function AddToCartWithQty({ product }: { product: Product }) {
         size="lg"
         isDisabled={soldOut}
         onPress={() => {
-          cart.add(product.slug, qty);
+          cart.add(product, qty);
           toast.success(`${qty} × ${product.name} masuk keranjang`);
         }}
       >

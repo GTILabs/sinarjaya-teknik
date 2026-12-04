@@ -1,7 +1,8 @@
-import { services } from "@/lib/services";
+import { getServices } from "@/lib/data";
 import { site } from "@/lib/site";
 
-export function LocalBusinessJsonLd() {
+export async function LocalBusinessJsonLd() {
+  const services = await getServices();
   const data = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",

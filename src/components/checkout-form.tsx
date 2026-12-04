@@ -29,7 +29,7 @@ function buildMessage(code: string, items: CartItem[], total: number, f: FormDat
     `*PESANAN SPAREPART — ${code}*`,
     "",
     ...items.map(
-      (i, n) => `${n + 1}. ${i.product.name} × ${i.qty} = ${formatRupiah(i.subtotal)}`,
+      (i, n) => `${n + 1}. ${i.name} × ${i.qty} = ${formatRupiah(i.subtotal)}`,
     ),
     "",
     `Subtotal : ${formatRupiah(total)}`,
@@ -170,7 +170,7 @@ export function CheckoutForm() {
           {items.map((i) => (
             <li key={i.slug} className="flex justify-between gap-4">
               <span className="text-white/80">
-                {i.product.name} <span className="text-white/50">× {i.qty}</span>
+                {i.name} <span className="text-white/50">× {i.qty}</span>
               </span>
               <span className="shrink-0">{formatRupiah(i.subtotal)}</span>
             </li>
