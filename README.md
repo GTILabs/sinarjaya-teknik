@@ -3,6 +3,8 @@
 Website service elektronik panggilan + toko sparepart untuk **Sinar Jaya Teknik Bandung**
 (versi baru dari https://sinarjayateknikbandung.com/).
 
+**Produksi:** https://sinarjayateknik.gtilabs.id (Vercel, DNS di Cloudflare: `A sinarjayateknik → 76.76.21.21`, DNS only).
+
 ## Stack
 
 - Next.js 16 (App Router, Cache Components / Partial Prerendering, Turbopack)

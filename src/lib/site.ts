@@ -4,7 +4,7 @@ export const site = {
   tagline: "Service Panggilan Kulkas, Mesin Cuci, Freezer, Chiller & Showcase",
   description:
     "Service elektronik panggilan bergaransi di Bandung, Cimahi dan sekitarnya. Perbaikan kulkas, mesin cuci, freezer, showcase dan chiller semua merk, plus toko suku cadang original.",
-  url: "https://sinarjayateknikbandung.com",
+  url: "https://sinarjayateknik.gtilabs.id",
   phoneDisplay: "0823 1899 2038",
   phoneTel: "+6282318992038",
   whatsapp: "6282318992038",
